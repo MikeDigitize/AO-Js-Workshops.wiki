@@ -100,8 +100,7 @@ To test if a condition is met we can use an if / else block
 ```javascript
 if(some condition) {
     do something
-}
-else {
+} else {
     otherwise do something else
 }
 ```
