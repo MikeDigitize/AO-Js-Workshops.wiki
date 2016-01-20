@@ -135,7 +135,7 @@ else {
 }
 
 ```
-To check if at least condition is true we can use JavaScript's or symbol <code>||</code>.
+To check if at least one condition is true we can use JavaScript's or symbol <code>||</code>.
 
 ```javascript
 var num = 10;
@@ -174,6 +174,19 @@ else if(num >= 11 && num <= 100) {
 }
 else {
     console.log("More than a 100!");
+}
+
+```
+
+Finally we can test if a value is not equal to another using the exclamation mark <code>!</code> before the equals sign.
+
+```javascript
+var name = "Michael";
+if(name != "Michael") {
+    console.log("You're not Michael!");
+}
+else {
+    console.log("Hi Michael");
 }
 
 ```
@@ -230,7 +243,7 @@ for(loop conditions){
 }
 ```
 
-The for loop takes 3 statements in its parentheses.
+The for loop takes 3 statements in its parentheses.  
 1. The first statement is to do something before the loop begins. This is most commonly to initialise any variables used in the loop.  
 2. The second statement are the loop conditions i.e. loop for x amount of times until some condition is met.  
 3. The third statement is to do something after each loop.
@@ -270,7 +283,7 @@ They allow you to encapsulate pieces of functionality.
 Like variables let you create a reference to a piece of data so it can be repeatedly accessed, functions let you create a reference to a piece of functionality so it can be re-used. Functions share a similar structure to for loops and if statements.
 
 ```javascript
-function <name>() {
+function someFunctionName() {
     do something
 }
 ```
@@ -324,7 +337,7 @@ sayHi(); // "hi anonymous!"
 
 # Functions as properties
 We saw earlier how an array has a length property. The length property is a value.
-Array's also have functions as properties that modify the array in some way.
+Arrays also have functions as properties that modify the array in some way.
 If you imagine the types of action you'd need to be able to perform against a collection of data.
 * add stuff into the collection
 * remove stuff from the collection
@@ -332,9 +345,9 @@ If you imagine the types of action you'd need to be able to perform against a co
 * perform some kind of action against each item in the collection
 * filter the collection based on certain criteria etc. etc.
  
-These actions are performed through pre-defined functions which are available whenever an array is created.
-The one we'll look at today is a function property called "push."
-Calling an array's push function and passing in a value as an argument will push that value to the end of an array.
+These actions are performed through pre-defined functions (properties) which are available on every array you create.
+The one we'll look at today is a property called "push."
+Calling an array's push function and passing in a value will push that value to the end of an array.
 
 ```javascript
 var arr = []; // empty array
