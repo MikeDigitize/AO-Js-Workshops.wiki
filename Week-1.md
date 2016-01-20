@@ -6,6 +6,7 @@
 * There'll be lots of terminology to learn - don't worry if you get forget the names of things
 * There'll be a testing framework used alongside all these sessions. Good habit to start early!
 * The first session covers mainly basic programming concepts
+* [Download Sublime Text 3 for free to use as an editor](http://www.sublimetext.com/3) 
 
 # Intro
 
