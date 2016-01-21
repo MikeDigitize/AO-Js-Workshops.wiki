@@ -12,6 +12,8 @@
 
 JavaScript is the only programming language that's native to the web browser. That means EVERY web browser supports JavaScript and has since the very early days of the internet, from the time since the days of Netscape 2 and Internet Explorer 3.
 
+As languages go it's a great language for beginners. It's relatively easy to read, there's no setup needed and you can start writing it after learning a few basic rules almost immediately.
+
 Most JavaScript you write for use in the browser will involve two things.  
 1. Handling and processing data / information to achieve an outcome based on certain conditions.  
 2. Responding to events or actions.
