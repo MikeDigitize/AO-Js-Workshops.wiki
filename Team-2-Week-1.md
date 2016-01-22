@@ -303,9 +303,10 @@ foo;    // foo is an object and inherits properties from String prototype
 foo.length; // 3
 
 // literal
-bar = "bar";
-bar;    // is the literal value "bar" and therefore is less of a memory footprint than an object
-bar.length; // but still gets co-erced into an object to access properties from String prototype!
+bar = "bar"; // is the literal value "bar"
+bar; // and therefore is less of a memory footprint than an object
+// but still gets co-erced into an object to access properties from String prototype!
+bar.length; 
 
 ```
 
