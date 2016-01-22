@@ -186,15 +186,17 @@ foo[0] = 0;
 
 Variables defined as type literals, besides object, are known as primitives. They are represented in memory as their primitive values. Variables defined from a type constructor are objects and are stored in memory as objects. They consequently contain all properties from their constructor's prototype and therefore have a larger memory footprint than primitives. Since primitives can still temporarily access properties on their type constructor's prototype they are nearly always the preferable choice when defining variables over their constructor counterparts. When pointing a variable at another, the identifier points to its value, not to the reference itself.
 
-/*
-    Constructor vs Literal
-*/
+## Constructor vs Literal
 
-// Array
+### Arrays
+```javascript
 var foo = new Array(); // constructor
 var bar = [];  // literal
 
-// difference?
+```
+
+#### Difference?
+```javascript
 // constructor - inconsistent API
 foo = new Array(100);   // creates array with 100 undefined values
 foo = new Array(1,2,3); // creates an array with three values - 1,2,3
@@ -203,10 +205,17 @@ foo = new Array(1,2,3); // creates an array with three values - 1,2,3
 bar = [100];    // creates an array with one value of 100
 bar = [1,2,3];  // creates an array with three values - 1,2,3
 
-// Object
+```
+
+### Object
+```javascript
 foo = new Object();
 bar = {};
 
+```
+
+#### Difference?
+```javascript
 // literal is better because you can define properties?
 bar = { 
     cantDoThisWithConstructor : false 
@@ -217,11 +226,20 @@ foo = new Object({
     canDoThisWithConstructor : true 
 });
 
-// Function
+```
+
+### Function
+```javascript
 // ...don't ask
 bar = new Function(["iAmArgument", "imAnother"], "return iAmArgument + ' ' + imAnother");
 bar("This is", "not good"); // This is not good
+function bar(){
+}
 
+```
+
+#### Difference?
+```javascript
 // Function constructor means:
 // no lexical scope
 // no access to globals
@@ -233,7 +251,10 @@ function foo(iAmArgument, imAnother) {
     return `${iAmArgument} ${imAnother}`;
 }
 
-// RegExp
+```
+
+### RegExp
+```javascript
 // literal
 foo = /\d/;
 foo.test("try1");   // true
@@ -243,21 +264,40 @@ foo.test("try1");   // true
 bar = new RegExp("\\d");
 bar.test("try1");   // true
 
+```
+
+#### Difference?
+```javascript
 // dynamic arguments - point gained
 var foobar = "foobar";
 bar = new RegExp(foobar);
 bar.test("foobario");   // true
 
-// no Date literal
-// constructor only - understandable due to number of Date constructor argument variations
+```
+
+### Date
+There's no Date literal which is understandable due to number of Date constructor argument variations.
+
+```javascript
+// constructor 
 var date = new Date(2016, 1, 21);
 // headsup: months - not day or year - is index based
 // so the above is Sun Feb 21 2016 00:00:00 GMT+0000 (GMT Standard Time)
 // not Sun Jan 21 2016 00:00:00 GMT+0000 (GMT Standard Time)
-// consistency FTW
+// beware JavaScript's inconsistencies!
 
-// strings
+```
+
+### Strings
+```javascript
 // constructor
+foo = new String("foo");
+bar = "bar";
+
+```
+
+#### Difference?
+```javascript
 foo = new String("foo");
 foo;    // foo is an object and inherits properties from String prototype
 foo.length; // 3
@@ -265,9 +305,12 @@ foo.length; // 3
 // literal
 bar = "bar";
 bar;    // is the literal value "bar" and therefore is less of a memory footprint than an object
-bar.length; // but still gets co-erced into an object to access properties from String prototype! #winning
+bar.length; // but still gets co-erced into an object to access properties from String prototype!
 
-// numbers - same as string
+```
 
-// lesson:
-// if you need dynamic regular expressions use a constructor, otherwise use a literal!
+### Number  
+Same as string
+
+### Summary
+If you need dynamic regular expressions use a constructor, otherwise use a literal!
