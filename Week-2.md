@@ -1,7 +1,7 @@
 ### Week 2
 
 # For loop
-JavaScript gives us control structures to loop through arrays.
+JavaScript gives us control structures to create loops to repeat an action x amount of times.
 We'll use the for loop to demonstrate.
 A for loop shares a similar structure to the if statement.
 
