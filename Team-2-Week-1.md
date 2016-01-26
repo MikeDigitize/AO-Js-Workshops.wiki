@@ -315,3 +315,108 @@ Same as string
 
 ### Summary
 If you need dynamic regular expressions use a constructor, otherwise use a literal!
+
+## Task
+
+The focus of the next session will be on arrays and objects. To warm up for that session, here's an object of football results to use to get you to explore ways to navigate arrays and objects. The results object has two keys - both date strings whose values are also objects and hold the football results from that particular date. Results are stored in an array in the form of an object containing details for team A and team B.
+
+```javascript
+
+var results = {
+    "02-01-2016" : {
+        results : [{
+            teamA : {
+                name : "Manchester United",
+                goals : 2,
+                scorers : ["Rooney", "Martial"],
+                booked : ["Rooney", "DeGea", "Carrick"],
+                sentOff : [],
+                subs : [{ name : "Memphis", replaced : "Rooney", time : 82 }] 
+            },
+            teamB : {
+                name : "Watford",
+                goals : 0,
+                scorers : [],
+                booked : ["Ekstrand", "Deeney"],
+                sentOff : [ { name : "Deeney", time : 57 }],
+                subs : [
+                    { name : "Johnson", replaced : "Britos", time : 58 }, 
+                    { name : "Watson", replaced : "Behrami", time : 58 }
+                ] 
+            }
+        }, {
+            teamA : {
+                name : "Liverpool",
+                goals : 1,
+                scorers : ["Sturridge"],
+                booked : ["Allen"],
+                sentOff : [],
+                subs : [{ name : "Benteke", replaced : "Sturridge", time : 65 }] 
+            },
+            teamB : {
+                name : "Chelsea",
+                goals : 1,
+                scorers : ["Costa", "Costa"],
+                booked : ["Terry", "Costa", "Mikel"],
+                sentOff : [ { name : "Costa", time : 67 }],
+                subs : [{ name : "Mikel", replaced : "Willian", time : 71 }] 
+            }
+        }]
+    },
+    "03-01-2016" : {
+        results : [{
+            teamA : {
+                name : "Manchester City",
+                goals : 3,
+                scorers : ["Aguero", "Aguero", "Aguero"],
+                booked : ["Hart"],
+                sentOff : [],
+                subs : [{ name : "Bony", replaced : "Aguero", time : 70 }] 
+            },
+            teamB : {
+                name : "Newcastle",
+                goals : 0,
+                scorers : [],
+                booked : ["Collocini", "Cisse", "Perez"],
+                sentOff : [ 
+                    { name : "Collocini", time : 34 },
+                    { name : "Krul", time : 55 }
+                ],
+                subs : [{ name : "Elliot", replaced : "Sissoko", time : 34 }] 
+            }
+        }, {
+            teamA : {
+                name : "Leicester",
+                goals : 1,
+                scorers : ["Vardy"],
+                booked : [],
+                sentOff : [],
+                subs : [{ name : "Marrez", replaced : "Ulloa", time : 56 }] 
+            },
+            teamB : {
+                name : "Arsenal",
+                goals : 0,
+                scorers : [],
+                booked : ["Cech"],
+                sentOff : [],
+                subs : [
+                    { name : "Ramsey", replaced : "Ozil", time : 71 },
+                    { name : "Sanchez", replaced : "Giroud", time : 71 }
+                ] 
+            }
+        }]
+    }
+};
+
+```
+Try and find a way to navigate through this object, creating an array of result summaries including teams competing, score and scorers and anything else you'd like to include. You might want to store a summary as an object in the array and hang the summary details off the object.
+
+```javascript
+// e.g.
+{ 
+    game : "Man utd vs Liverpool",
+    score : "1-1",
+    scorers : [Array of scorers]
+}
+
+```
