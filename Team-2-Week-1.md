@@ -13,7 +13,7 @@ As of ES6 there are eight different data types in JavaScript -
 
 ### Primitives and Objects
 
-All types, except objects, are known as primitives. All primitive values are immutable (values that are incapable of being changed). When creating a primitive as a type literal - i.e. without the use of its constructor - the primitive simply represents a value of that type in memory, therefore leaving a very small memory footprint. Consider the following:
+All types, except objects, are known as primitives. All primitive values are immutable. When creating a primitive as a type literal - i.e. without the use of its constructor - the primitive simply represents a value of that type in memory, therefore leaving a very small memory footprint. Consider the following:
 
 ```javascript
 // primitive string
