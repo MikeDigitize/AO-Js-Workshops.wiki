@@ -52,4 +52,20 @@ Now we have a reference to the user's response and so can use a control statemen
 
 # Task 
 
-Write a control statement that logs something to the console based on the user's response to a confirm or a prompt pop up.
+Write a control statement that handles the user's response to a confirm or a prompt pop up.
+
+```javascript
+var allow = confirm("Are you sure you want to install this malware?");
+if(allow === true) {
+    alert("Sucka!!!");
+} else {
+    alert("Wise");
+}
+
+
+var answer = prompt("What's the best programming language?");
+if(answer != "JavaScript") {
+    alert("Traitor!");
+}
+
+```
