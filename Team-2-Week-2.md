@@ -109,16 +109,19 @@ function getTitles(titles, targets, key = "unique") {
     targets = targets instanceof Array ? targets : [targets];
     return titles
             .filter(title => targets
-            .find(target => title[key] === target));
+            .find(target => target === title[key]));
 }
 
 ```
 
+### Unit testing
+
 Now let's write some unit tests for our function.
 
 ```javascript
-describe("Find titles test", function() {
+describe("Get titles function tests", function() {
 
+        // variables to use in each test
 	var titles;
 	var key;
 	var results;
@@ -147,7 +150,7 @@ it("Should search for one title and return an array of one title", function() {
 	expect(results[0].title).toBe("Marvel: Agents of Shield");
 });
 
-it("Should search for one title that doesn't exists and return an empty array", function() {
+it("Should search for one title that doesn't exist and return an empty array", function() {
 	titles = ["Match of the day"];
 	key = "title";
 	results = getTitles(tvShows, titles, key);
@@ -171,7 +174,7 @@ it("Should search by array of titles", function() {
 	expect(getTitles(results, titles, key).length).toBe(0);
 });
 
-it("Should search by a single string title", function() {
+it("Should search by a non array value title", function() {
 	titles = "The Sopranos";
 	key = "title";
 	results = getTitles(tvShows, titles, key);
@@ -200,3 +203,82 @@ it("Should search by user rating when specified", function() {
 
 ``` 
 
+### Drawbacks
+
+All the above tests pass fine. But we haven't tested if what's in the returned array is what we expect to be returned yet, so let's try doing that.
+
+```javascript
+it("Should search for three titles and return an array of three titles", function() {
+	titles = ["Breaking Bad", "Dexter", "Game of Thrones"];
+	key = "title";
+	results = getTitles(tvShows, titles, key);
+	expect(results.length).toBe(3);
+	expect(results[0].title).toBe("Breaking Bad");
+	expect(results[1].title).toBe("Dexter");
+	expect(results[2].title).toBe("Game of Thrones");
+});
+
+```
+
+But alas this is where our tests fail. As highlighted earlier, our function will find the titles that match the search terms but as it checks all titles one by one against all search terms, it will send them back in the order they appear in the array, not in the order we searched for.
+
+The problem with this approach beyond that is that if we're searching based on a unique property such as unique or title, once we've found those within the titles array, we don't need to check any further. The way our function works is it will check against each title regardless, which could prove costly if we're searching a large array, particularly one over and over again. 
+
+Maybe we could refactor our function to be more efficient?
+
+### Refactoring the function
+
+Let's look at how we could refactor the function to be more efficient when searching for unique values in the titles array.
+
+```javascript
+function getTitles(titles, targets, key = "unique") {
+    return (targets instanceof Array ? targets : [targets])
+        .map(target => titles
+        .find(title => title[key] === target))
+        .filter(title => typeof title !== "undefined");
+}
+
+```
+
+So now we're taking each searched value one by one and searching the titles array for a match. As soon as it finds one it will move on to the next search term, greatly reducing the overheads. At the end it will filter out any non-found searched for items. This also means that it will return results in the order they are specified in the targets array, making the results more easy to test.
+
+```javascript
+// now passes
+it("Should search for three titles and return an array of three titles", function() {
+	titles = ["Breaking Bad", "Dexter", "Game of Thrones"];
+	key = "title";
+	results = getTitles(tvShows, titles, key);
+	expect(results.length).toBe(3);
+	expect(results[0].title).toBe("Breaking Bad");
+	expect(results[1].title).toBe("Dexter");
+	expect(results[2].title).toBe("Game of Thrones");
+});
+
+```
+
+However one of our earlier tests now fail, as when we're searching for all titles that match a search term, not just a specific one, our newly refactored function only will return one. So now we can see that writing a short succinct function to satisfy all our requirements is proving tricky, so what's the solution? Simple. Use both functions. Trying to combine these into one function will make it more difficult to test and maintain. Much better to keep one to find unique instances and one to find multiple instances. You could hang them off an object for convenience.
+
+```javascript
+var findInTitles = {
+    unique : function(titles, targets, key = "unique") { 
+        return (targets instanceof Array ? targets : [targets])
+            .map(target => titles
+            .find(title => target === title[key]))
+            .filter(title => typeof title !== "undefined");
+    },
+    multiple : function(titles, targets, key = "userRating") {
+        targets = targets instanceof Array ? targets : [targets];
+        return titles
+            .filter(title => targets
+            .find(target => target === title[key]));
+    }
+};
+
+findInTitles.unique(tvShows, ["Breaking Bad", "Dexter", "Game of Thrones"], "title");
+findInTitles.multiple(tvShows, 9.7);
+
+```
+
+### Summary
+
+We can write short and succinct functions to manipulate arrays, based on the type and format of data they contain. We should always endeavour to keep these functions short, testable and versatile. To do this, before we start writing, we must spend some time first considering the data and how best to interrogate it. But even when we've found an effective way we shouldn't stop questioning whether we can further refine our approach and improve its performance. 
