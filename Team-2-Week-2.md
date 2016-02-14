@@ -1,10 +1,10 @@
 ## Arrays
 
-Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. We're going to look at how to use these tools and what we need to consider when using arrays.
+Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Before we start to examine each more closely let's begin by taking a problem of how to interrogate a specific array and try and come up with a solution.
 
 ### Task
 
-Take an array of TV shows and write a function that will return your favourites from this array. Imagine the array of TV shows contains hundreds of titles, not just the six given here. The TV shows are stored as objects. The function you write should return your favourites as an array of objects. 
+Take the below array of TV shows and write a function that will return your favourites from this array. Imagine this array of TV shows contains hundreds of titles, not just the six below. The TV shows are stored as objects. The function you write should return an array of objects containing your favourites. 
 
 ```javascript
 var tvShows = [{
@@ -47,13 +47,13 @@ var tvShows = [{
 
 ```
 
-So from the above task and data, a few initial observations:
+So before starting, here's a few things to consider from the above task and data:
 
 * The array contains hundreds of tv shows
-* There are a number of keys we can use to search for titles (title, id, unique)
-* We'd probably want to pass in an array of items to search for
-* Would we want to also pass in the tv shows array into our function so that we could in future re-use it to search againts arrays of other titles - films, documentaries etc?
-* Can it be flexible enough so it returns multiple titles from a single search (search via ratings?)
+* There are a number of object keys we can use to search for titles (title, id, unique)
+* We'd probably want to pass in either an array of items or a single item to search for
+* Would we want to also pass in the tv shows array into our function so that we could in future re-use it to search against arrays of other titles - films, documentaries etc?
+* Can it be flexible enough so it returns multiple titles from a single search term (search via ratings for example)?
 
 Always make / ask these type of observations / questions before beginning a piece of work like this. 
 
@@ -76,13 +76,13 @@ getTitles(tvShows, ["Breaking Bad", "Dexter", "Game of Thrones"], "title");
 
 ```
 
-The function takes an array of titles, an array / single target to find and an optional argument of the object key to search against. Firstly the function checks to see if the key has been passed. If not it defaults to "unique." Then it checks to see if the targets to search for is an array or a single target. If it's the latter it wraps it in an array.
+The function takes an array of titles, an array of targets / single target to find and an optional argument of a key to search against on each title object. Firstly the function checks to see if the key has been passed as it's optional. If not it defaults to "unique." Then it checks to see if the targets to search for is an array or a single target. If it's the latter it wraps it in an array.
 
 Then the function filters the array of titles. It checks against search item against each title to find a match. 
 
-From this approach there are a few things to note. Firstly as we're using filter at the top level, if no searches prove fruitful the function will just return an empty array, which is what we'd want. However, as we're checking the tv titles, title by title, and testing all searched for items against each title, the results we'll get back will be in the order they appear in the array, not on the order passed in the targets array. This order of returned items may or may not be important initially, but might prove harder to unit test.
+From this approach there are a few things to note. Firstly as we're using filter at the top level, if no searches prove fruitful the function will just return an empty array, which is what we'd want. However, as we're checking the tv titles, title by title, and testing all searched for items against each title, the results we'll get back will be in the order they appear in the array, not in the order passed in the targets array. Something to bear in mind for later when we set up init tests.
 
-As this approach checks each title in the array it works well when trying to find multiple titles that meet a single search criteria, such as user rating.
+As this approach checks each title in the array regardless of whether a match has already been found it works well when trying to find multiple titles that meet a single search criteria, such as via user rating.
 
 ```javascript
 getTitles(tvShows, [9.7, 8.8], "userRating");
@@ -236,11 +236,9 @@ it("Should search for three titles and return an array of three titles", functio
 
 ```
 
-But alas this is where our tests fail. As highlighted earlier, our function will find the titles that match the search terms but as it checks all titles one by one against all search terms, it will send them back in the order they appear in the array, not in the order we searched for.
+But alas this is where our tests fail. As highlighted earlier, our function will find the titles that match the search terms but as it checks all titles one by one against all search terms, it will send them back in the order they appear in the titles array, not in the order we searched for.
 
-The problem with this approach beyond that is that if we're searching based on a unique property such as unique or title, once we've found those within the titles array, we don't need to check any further. The way our function works is it will check against each title regardless, which could prove costly if we're searching a large array, particularly one over and over again. 
-
-Maybe we could refactor our function to be more efficient?
+The problem with this approach beyond that is that if we're searching based on a unique property such as title, once we've found those within the titles array, we don't need to check any further. The way our function works is it will check against each title regardless, which could prove costly if we're searching a large array, particularly if it's happening repeatedly.
 
 ### Refactoring the function
 
@@ -272,7 +270,13 @@ it("Should search for three titles and return an array of three titles", functio
 // PASS
 ```
 
-However one of our earlier tests now fail, as when we're searching for all titles that match a search term, not just a specific one, our newly refactored function only will return one. So now we can see that writing a short succinct function to satisfy all our requirements is proving tricky, so what's the solution? Simple. Use both functions. Trying to combine these into one function will make it more difficult to test and maintain. Much better to keep one to find unique instances and one to find multiple instances. You could hang them off an object for convenience.
+However one of our earlier tests now fail, as when we're searching for all titles that match a search term, not just a specific one, our newly refactored function only will return one. 
+
+Now we can see that writing a short succinct function to satisfy all requirements of a task is not always easy / possible to do, so what's the solution? 
+
+### Solution
+
+Simple - use both functions. Trying to combine these into one function will make it more difficult to test and maintain. Much better to keep one to find unique instances and one to find multiple instances. We can hang them both off an object for convenience.
 
 ```javascript
 var findInTitles = {
@@ -295,6 +299,8 @@ findInTitles.multiple(tvShows, 9.7);
 
 ```
 
+Now all our tests pass and we can get an accurate result based on the type of search we're doing.
+
 ### Summary
 
-We can write short and succinct functions to manipulate arrays, based on the type and format of data they contain. We should always endeavour to keep these functions short, testable and versatile. To do this, before we start writing, we must spend some time first considering the data and how best to interrogate it. But even when we've found an effective way we shouldn't stop questioning whether we can further refine our approach and improve its performance. 
+We can write short and succinct functions to manipulate arrays, based on the type and format of data they contain and we should always endeavour to keep these functions short, testable and versatile. To do this, before we start writing, we should spend some time first considering the data and how best to interrogate it. But even when we've found an effective way we shouldn't stop questioning whether we can further refine our approach and improve its performance. 
