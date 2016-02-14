@@ -55,9 +55,7 @@ So before starting, here's a few things to consider from the above task and data
 * Would we want to also pass in the tv shows array into our function so that we could in future re-use it to search against arrays of other titles - films, documentaries etc?
 * Can it be flexible enough so it returns multiple titles from a single search term (search via ratings for example)?
 
-Always make / ask these type of observations / questions before beginning a piece of work like this. 
-
-The rest of this workshop is based on one approach to solving the task. That doesn't mean it's the only way or even the best way. It's meant to help highlight the thought process behind tackling these scenarios.
+Making / asking these type of observations / questions before beginning a piece of work like this is really important and helps you plan the best way to approach the problem. The rest of this workshop is based on one approach to solving the task. That doesn't mean it's the only way or even the best way. The workshop is just meant to help highlight the thought process behind tackling these scenarios.
 
 ### Solution 1
 
@@ -73,6 +71,7 @@ function getTitles(titles, targets, key) {
 }
 
 getTitles(tvShows, ["Breaking Bad", "Dexter", "Game of Thrones"], "title");
+// returns an array of 3 titles
 
 ```
 
@@ -86,6 +85,7 @@ As this approach checks each title in the array regardless of whether a match ha
 
 ```javascript
 getTitles(tvShows, [9.7, 8.8], "userRating");
+// returns all titles with a user rating of 9.7 or 8.8
 
 ```
 
