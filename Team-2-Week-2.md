@@ -303,4 +303,4 @@ Now all our tests pass and we can get an accurate result based on the type of se
 
 ### Summary
 
-We can write short and succinct functions to manipulate arrays, based on the type and format of data they contain and we should always endeavour to keep these functions short, testable and versatile. To do this, before we start writing, we should spend some time first considering the data and how best to interrogate it. But even when we've found an effective way we shouldn't stop questioning whether we can further refine our approach and improve its performance. 
+We can write succinct functions to manipulate arrays using their in-built methods, based on the type and format of data they contain. We should always endeavour to keep these functions short, testable and versatile. To do this, before we start writing, we should spend some time first considering the data and how best to interrogate it. But even when an effective way to do that is found we shouldn't stop questioning whether it can be further refined and its performance improved. 
