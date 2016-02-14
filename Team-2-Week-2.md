@@ -102,22 +102,13 @@ function getTitles(titles, targets, key) {
 
 ```
 
-We can also use the new default arguments syntax to further improve it.
+We can also use the new default arguments syntax to further improve it and move each array method on to its own line for readability.
 
 ```javascript
 function getTitles(titles, targets, key = "unique") {
     targets = targets instanceof Array ? targets : [targets];
-    return titles.filter(title => targets.find(target => title[key] === target));
-}
-
-```
-
-Let's move the line that tests if the search items is an array or single search term into the return statement.
-
-```javascript
-function getTitles(titles, targets, key = "unique") {
     return titles
-            .filter(title => (targets instanceof Array ? targets : [targets])
+            .filter(title => targets
             .find(target => title[key] === target));
 }
 
