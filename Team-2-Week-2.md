@@ -1,6 +1,6 @@
 ## Arrays
 
-Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Before we start to examine each more closely let's begin by taking a problem of how to interrogate a specific array and try and come up with a solution.
+Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Before we start to examine each of these tools more closely let's first start out by doing something practical - let's take a problem of how to interrogate a specific array and try and come up with a solution.
 
 ### Task
 
