@@ -6,7 +6,7 @@ Being able to manipulate arrays quickly and efficiently is an important skill in
 
 ### Task
 
-Take an array of TV shows and write a function that will return your favourites from this array. The TV shows are stored as objects. The function you write should return them as objects. Imagine the array of TV shows contains hundreds of titles, not just the six given here.
+Take an array of TV shows and write a function that will return your favourites from this array. Imagine the array of TV shows contains hundreds of titles, not just the six given here. The TV shows are stored as objects. The function you write should return your favourites as an array of objects. 
 
 ```javascript
 var tvShows = [{
@@ -48,3 +48,13 @@ var tvShows = [{
 }];
 
 ```
+
+So from the above task and data, a few initial observations:
+
+* The array contains hundreds of tv shows
+* There are a number of keys we can use to search for titles (title, id, unique)
+* We'd probably want to pass in an array of items to search for
+* Would we want to also pass in the tv shows array into our function so that we could in future re-use it to search againts arrays of other titles - films, documentaries etc?
+* Can it be flexible enough so it returns multiple titles from a single search (search via ratings?)
+
+These type of observations and questions should always be asked before beginning a piece of work like this.
