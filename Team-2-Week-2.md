@@ -142,6 +142,8 @@ it("Should search for three titles and return an array of three titles", functio
 	expect(results.length).toBe(3);
 });
 
+// PASS
+
 it("Should search for one title and return an array of one title", function() {
 	titles = ["Marvel: Agents of Shield"];
 	key = "title";
@@ -150,12 +152,16 @@ it("Should search for one title and return an array of one title", function() {
 	expect(results[0].title).toBe("Marvel: Agents of Shield");
 });
 
+// PASS
+
 it("Should search for one title that doesn't exist and return an empty array", function() {
 	titles = ["Match of the day"];
 	key = "title";
 	results = getTitles(tvShows, titles, key);
 	expect(results.length).toBe(0);
 });
+
+// PASS
 
 ```
 
@@ -174,6 +180,8 @@ it("Should search by array of titles", function() {
 	expect(getTitles(results, titles, key).length).toBe(0);
 });
 
+// PASS
+
 it("Should search by a non array value title", function() {
 	titles = "The Sopranos";
 	key = "title";
@@ -182,6 +190,8 @@ it("Should search by a non array value title", function() {
 	titles = "Dexter";
 	expect(getTitles(results, titles, key).length).toBe(0);
 });
+
+// PASS
 
 ```
 
@@ -194,12 +204,16 @@ it("Should search via unique when no key specified", function() {
 	expect(getTitles(tvShows, titles).length).toBe(2);
 });
 
+// PASS
+
 it("Should search by user rating when specified", function() {
 	titles = 9.7;
 	key = "userRating";
 	results = getTitles(tvShows, titles, key);
 	expect(results.length).toBe(2);
 });
+
+// PASS
 
 ``` 
 
@@ -217,6 +231,8 @@ it("Should search for three titles and return an array of three titles", functio
 	expect(results[1].title).toBe("Dexter");
 	expect(results[2].title).toBe("Game of Thrones");
 });
+
+// FAIL
 
 ```
 
@@ -243,7 +259,6 @@ function getTitles(titles, targets, key = "unique") {
 So now we're taking each searched value one by one and searching the titles array for a match. As soon as it finds one it will move on to the next search term, greatly reducing the overheads. At the end it will filter out any non-found searched for items. This also means that it will return results in the order they are specified in the targets array, making the results more easy to test.
 
 ```javascript
-// now passes
 it("Should search for three titles and return an array of three titles", function() {
 	titles = ["Breaking Bad", "Dexter", "Game of Thrones"];
 	key = "title";
@@ -254,6 +269,7 @@ it("Should search for three titles and return an array of three titles", functio
 	expect(results[2].title).toBe("Game of Thrones");
 });
 
+// PASS
 ```
 
 However one of our earlier tests now fail, as when we're searching for all titles that match a search term, not just a specific one, our newly refactored function only will return one. So now we can see that writing a short succinct function to satisfy all our requirements is proving tricky, so what's the solution? Simple. Use both functions. Trying to combine these into one function will make it more difficult to test and maintain. Much better to keep one to find unique instances and one to find multiple instances. You could hang them off an object for convenience.
