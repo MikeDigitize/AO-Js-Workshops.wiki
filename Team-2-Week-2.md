@@ -1,10 +1,71 @@
 ## Arrays
 
-Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Before we start to examine each of these tools more closely let's first start out by doing something practical - let's take a problem of how to interrogate a specific array and try and come up with a solution.
+Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Let's look at a three useful ones that come with every instance of an array.
+
+### Array methods
+* map
+* filter
+* find*
+
+* Array.prototype.find is new as of ES6/2015/16 so will need to be [polyfilled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) 
+
+### Map
+
+Map is very simple. It acts the same as Array.prototype.forEach, i.e. allows you to perform an operation on each item in the array, but with one distinct difference - it returns a new array leaving the original array that's being mapped untouched, whereas forEach does not return anything.
+
+```javascript
+var items = ["1", "25", "AO - Let's go!", 23, "21", "7"];
+var numbers = items.map(function(item) {
+    return parseInt(item);
+});
+// [1, 25, NaN, 23, 21, 7]
+
+``` 
+
+### Filter
+
+Filter is like map - it also returns a new array. But filter specifically takes a function that returns a true or false value - known as a predicate. Any array items that return false are filtered out from the array that's returned.
+
+```javascript
+var items = ["1", "25", "AO - Let's go!", 23, "21", "7"];
+var numbers = items.map(function(item) {
+    return parseInt(item);
+}).filter(function(num) {
+    return !isNaN(num);
+});
+// [1, 25, 23, 21, 7]
+
+``` 
+
+Because map and filter both return an array they can be chained together to keep code concise and neat. This can be further refined using ES6 function shorthand.
+
+```javascript
+var items = ["1", "25", "AO - Let's go!", 23, "21", "7"];
+var numbers = items
+                .map(item => parseInt(item))
+                .filter(num => !isNaN(num));
+```
+
+### Find
+
+Find is a new addition to ECMAScript and simply finds and returns an item if it exists in an array. If the item isn't found it returns undefined.
+
+```javascript
+var items = ["1", "25", "AO - Let's go!", 23, "21", "7"];
+var numbers = items
+                .map(item => parseInt(item))
+                .filter(num => !isNaN(num))
+                .map(num => num * num)
+                .find(num => num === 49);
+// 49
+
+```
+
+There are more array methods to learn but these are a good three to start with, not least because they encourage immutability and a functional programming style. Let's try and put these tools to use by doing something practical - let's take a problem of how to interrogate a specific array and try and come up with a solution.
 
 ### Task
 
-Take the below array of TV shows and write a function that will return your favourites from this array. Imagine this array of TV shows contains hundreds of titles, not just the six below. The TV shows are stored as objects. The function you write should return an array of objects containing your favourites. 
+Take the below array of TV shows and write a function that will return your favourites from this array. If you don't like any I've included, pretend. Imagine this array of TV shows contains hundreds of titles, not just the six below. The TV shows are stored as objects. The function you write should return an array of objects containing your favourites. 
 
 ```javascript
 var tvShows = [{
