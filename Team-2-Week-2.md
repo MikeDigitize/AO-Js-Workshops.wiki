@@ -1,6 +1,6 @@
 ## Arrays
 
-Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Let's look at a three useful ones that come with every instance of an array.
+Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Let's look at a three useful methods available on every instance of an array.
 
 ### Array methods
 * map
