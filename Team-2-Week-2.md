@@ -24,7 +24,7 @@ var numbers = items.map(function(item) {
 
 ### Filter
 
-Filter is like map - it also returns a new array. But filter specifically takes a function that returns a true or false value - known as a predicate. Any array items that return false are filtered out from the array that's returned.
+Filter is like map - it also returns a new array. But filter specifically takes a function that contains a condition that returns a true or false value - known as a predicate - and checks each item in the array against this condition. Any array items that return false are filtered out from the returned array.
 
 ```javascript
 var items = ["1", "25", "AO - Let's go!", 23, "21", "7"];
