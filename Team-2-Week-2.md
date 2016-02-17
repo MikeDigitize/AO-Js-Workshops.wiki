@@ -5,9 +5,9 @@ Being able to manipulate arrays quickly and efficiently is an important skill in
 ### Array methods
 * map
 * filter
-* find*
+* find**
 
-* Array.prototype.find is new as of ES6/2015/16 so will need to be [polyfilled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) 
+** Array.prototype.find is new as of ES6/2015/16 so will need to be [polyfilled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) 
 
 ### Map
 
