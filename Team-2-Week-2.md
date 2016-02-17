@@ -1,13 +1,41 @@
 ## Arrays
 
-Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Let's look at a three useful methods available on every instance of an array.
+Being able to manipulate arrays quickly and efficiently is an important skill in JavaScript. The language provides a number of tools to traverse and mutate them and to perform operations on the values within them. Let's look at a four useful methods available on every instance of an array.
 
 ### Array methods
+* forEach
 * map
 * filter
 * find**
 
 ** Array.prototype.find is new as of ES6/2015/16 so will need to be [polyfilled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) 
+
+These methods all share the same callback argument pattern in which the first argument passed into the callback is the value of the current array item, the second is the index of the current array item and the third is the array itself.
+
+### forEach
+
+The easiest array method to grok. Will simply iterate over an array and run a callback function against each value within the array. Since forEach does not return a new array it cannot be chained with other array methods.
+
+```javascript
+var items = ["1", "25", "AO - Let's go!", 23, "21", "7"];
+items.forEach(function(item, i) {
+    items[i] = parseInt(item);
+});
+// [1, 25, NaN, 23, 21, 7]
+
+```  
+
+As these array methods all take a callback function they encourage a functional programming style.
+
+```javascript
+function log(item) {
+    console.log(item);
+}
+var items = ["1", "25", "AO - Let's go!", 23, "21", "7"];
+items.forEach(log);
+// ["1", "25", "AO - Let's go!", 23, "21", "7"]
+
+``` 
 
 ### Map
 
