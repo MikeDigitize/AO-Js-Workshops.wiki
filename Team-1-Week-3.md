@@ -10,7 +10,7 @@ This week we're going to look at two really important constructs in JavaScript -
 
 # For loop
 Beyond the if / else block, JavaScript gives us other useful control structures. One in particular is a control structure that allows us to repeat a particular action or set of actions x amount of times.
-There are other constructs this functionality but the most common by far is called the "for loop."
+There are multiple means of achieving this within JavaScript but the most common by far is called the "for loop."
 A for loop shares a similar structure to the if statement.
 
 ```javascript
