@@ -168,9 +168,9 @@ The function takes an array of titles, an array of targets / single target to fi
 
 Then the function filters the array of titles. It checks against search item against each title to find a match. 
 
-From this approach there are a few things to note. Firstly as we're using filter at the top level, if no searches prove fruitful the function will just return an empty array, which is what we'd want. However, as we're checking the tv titles, title by title, and testing all searched for items against each title, the results we'll get back will be in the order they appear in the array, not in the order passed in the targets array. Something to bear in mind for later when we set up init tests.
+From this approach there are a few things to note. Firstly as we're using filter at the top level, if no searches prove fruitful the function will just return an empty array, which is what we'd want. However, as we're checking the tv titles, title by title, and testing all searched for items against each title, the results we'll get back will be in the order they appear in the array, not in the order passed in the targets array. Something to bear in mind for later when we set up init tests. Then, and much more importantly, because the filter is ran against the array of tv titles, and there's potentially hundreds of titles in there, if you're searching for unique titles and you find them early on, you'll still have to keep searching through all the remaining titles, which seems very wasteful.
 
-As this approach checks each title in the array regardless of whether a match has already been found it works well when trying to find multiple titles that meet a single search criteria, such as via user rating.
+The nice thing about this approach is as it checks each title in the array regardless of whether a match has already been found it works well when trying to find multiple titles that meet a single search criteria, such as via user rating.
 
 ```javascript
 getTitles(tvShows, [9.7, 8.8], "userRating");
