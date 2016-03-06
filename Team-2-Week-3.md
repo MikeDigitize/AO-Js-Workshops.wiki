@@ -11,7 +11,7 @@ and looked to use these in our function. It initially looked like this:
 ```javascript
 function getTitles(titles, targets, key) {
     key = key || "unique";
-    targets = targets instanceof Array ? targets : [targets];
+    targets = Array.isArray(targets) ? targets : [targets];
     return titles.filter(function(title) {
         return targets.find(function(target) {
             return title[key] === target;
@@ -30,7 +30,7 @@ ES6 gives us the new shorthand arrow function syntax which can tidy the above fu
 ```javascript
 function getTitles(titles, targets, key) {
     key = key || "unique";
-    targets = targets instanceof Array ? targets : [targets];
+    targets = Array.isArray(targets) ? targets : [targets];
     return titles.filter(title => targets.find(target => title[key] === target));
 }
 
@@ -40,7 +40,7 @@ We can also use the new default arguments syntax to further improve it and move 
 
 ```javascript
 function getTitles(titles, targets, key = "unique") {
-    targets = targets instanceof Array ? targets : [targets];
+    targets = Array.isArray(targets) ? targets : [targets];
     return titles
             .filter(title => targets
             .find(target => target === title[key]));
@@ -180,9 +180,9 @@ Let's look at how we could refactor the function to be more efficient when searc
 
 ```javascript
 function getTitles(titles, targets, key = "unique") {
-    return (targets instanceof Array ? targets : [targets])
+    return (Array.isArray(targets) ? targets : [targets])
         .map(target => titles
-        .find(title => title[key] === target))
+        .find(title => target === title[key]))
         .filter(title => typeof title !== "undefined");
 }
 
@@ -215,13 +215,13 @@ Simple - use both functions. Trying to combine these into one function will make
 ```javascript
 var findInTitles = {
     unique : function(titles, targets, key = "unique") { 
-        return (targets instanceof Array ? targets : [targets])
+        return (Array.isArray(targets) ? targets : [targets])
             .map(target => titles
             .find(title => target === title[key]))
             .filter(title => typeof title !== "undefined");
     },
     multiple : function(titles, targets, key = "userRating") {
-        targets = targets instanceof Array ? targets : [targets];
+        targets = Array.isArray(targets) ? targets : [targets];
         return titles
             .filter(title => targets
             .find(target => target === title[key]));
