@@ -23,7 +23,7 @@ someArray.length; // 1
 Functions are used everywhere in JavaScript applications. Keep in mind they're a piece of functionality that you can re-use over and over again. So if we have common behaviour such as adding a product to your basket for example, we'd use functions to handle this process, that way when ever someone adds something to their basket the process is consistent for everyone.
 
 ### jQuery
-Let's take the example of an add to basket button and write something that mimics that functionality. First of all we need to set our JavaScript up so we can respond to a click on the buy buttons. To do this we'll use jQuery. jQuery is a JavaScript library of helper functions that make working with the browser really easy. It's great to use when first starting out.
+Let's take the example of an add to basket button and write something that mimics that functionality. We'll just create something simple, so to begin with it'll just be something that adds the price of a product that's added to basket to the overall basket total. To do this we need to set our JavaScript up so we can respond to a click on the buy buttons. To do this we'll use jQuery. jQuery is a JavaScript library of helper functions that make working with the browser really easy. It's great to use when first starting out.
 
 Create a new HTML document and include jQuery:
 
@@ -66,7 +66,7 @@ Now add some markup to represent some very basic products, each with their own a
 
 ``` 
 
-and let's add something to represent the total cost of what we've added to basket
+and let's add something to represent the total cost of what's in the basket. We're not going to create a list of products in the basket just yet, we're just going to concentrate on updating the basket total for the minute.
 
 ```html
 <div class="total-holder">
@@ -87,5 +87,19 @@ Now let's add some styling for these things:
 }
 .product { float: left; }
 .total { font-size: 20px; font-weight: bold }
+
+```
+
+So now we have some products on the page, each displaying a price and each with their own respective buy button. The buttons all have the class name "buy" so we can use JavaScript to target them via the class. Each button also has a data attribute to hold the price of the product they represent. The idea is that when a buy button is clicked we can grab the price from that attribute and add it to the total amount that's in the basket.
+
+### jQuery $(<selector>)
+So now we're ready to target the buy buttons to listen for clicks with jQuery. jQuery is a function. The jQuery function takes a CSS selector such as a class, an id, a HTML tag name etc and grabs all elements on the page that match that selector. 
+
+```javascript
+// pass in a string for the selector to target (classes are prefixed with a dot)
+jQuery(".buy") // will return all elements that have a class of buy
+
+// the jQuery function is aliased to a $ sign so you can use that as a shorthand
+$(".buy");
 
 ```
