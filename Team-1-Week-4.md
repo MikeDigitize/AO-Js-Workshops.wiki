@@ -122,7 +122,7 @@ $(".buy").click(onBuyButtonClick);
 
 ```
 
-The function we're passing in is known as an event handler. So now we can react to clicks so what next? Well we need to get the price of the product whose button has been clicked. JavaScript gives us a key word <code>this</code> to use to access the element that an event has occurred on. Try this out and see what gets logged to the console when you click on a button.
+The function we're passing in is known as an event handler. So now we can react to clicks so what next? Well we need to get the price of the product whose button has been clicked. JavaScript gives us a key word <code>this</code> within an event handler to use to access the element that an event has occurred on. Try this out and see what gets logged to the console when you click on a button.
 
 ```javascript
 function onBuyButtonClick() {
