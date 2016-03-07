@@ -92,7 +92,7 @@ Now let's add some styling for these things:
 
 So now we have some products on the page, each displaying a price and each with their own respective buy button. The buttons all have the class name "buy" so we can use JavaScript to target them via the class. Each button also has a data attribute to hold the price of the product they represent. The idea is that when a buy button is clicked we can grab the price from that attribute and add it to the total amount that's in the basket.
 
-### jQuery $(<selector>)
+### jQuery $(\<selector>)
 So now we're ready to target the buy buttons to listen for clicks with jQuery. jQuery is a function. The jQuery function takes a CSS selector such as a class, an id, a HTML tag name etc and grabs all elements on the page that match that selector. 
 
 ```javascript
@@ -101,5 +101,15 @@ jQuery(".buy") // will return all elements that have a class of buy
 
 // the jQuery function is aliased to a $ sign so you can use that as a shorthand
 $(".buy");
+
+```
+
+Now that we've retrieved all the elements with a class of buy i.e. all our add to basket buttons, we need to tell jQuery to listen for any clicks on the buttons and respond appropriately. Fortunately jQuery has a really simple way of doing this, one which is far less verbose than when using regular JavaScript. This is when we get to see a benefit of functions. We simply pass a function into jQuery for it to call whenever a click occurs, so we re-use the same bit of functionality on every click.
+
+```javascript
+// listen for clicks against each buy button
+$(".buy").click(function() {
+    // do something each time the button is clicked
+});
 
 ```
