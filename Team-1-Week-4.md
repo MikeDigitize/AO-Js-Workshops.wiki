@@ -137,14 +137,17 @@ You see that logging <code>this</code> logs the button that's been clicked. Perf
 
 ```javascript
 function onBuyButtonClick() {
-    console.log($(this).data("price")); // pass in the data name as a string
+    // pass in the data name as a string
+    console.log($(this).data("price")); // get the price from the data attribute
 }
 
 $(".buy").click(onBuyButtonClick);
 
 ```
 
-Now we can get the price directly from the button. Now we want to keep our functions as tiny as possible. Ideally a function should only have one responsibility. As soon as you start to fill it with more stuff the likelihood of bugs rises quickly. So let's write another function that will update the total price of products we've added to basket. Currently this total is 0.
+Now we can get the price directly from the button. 
+
+We want to keep our functions as tiny as possible. Ideally a function should only have one responsibility. As soon as you start to fill it with more stuff the likelihood of bugs rises quickly. So let's write another function that will update the total price of products we've added to basket. Currently this total is 0.
 
 ```javascript
 function updatePrice(price) {
@@ -186,8 +189,8 @@ So when we retrieve the total we need to do the same thing to convert the text i
 
 ```javascript
 function updatePrice(price) {
-    var total = Number($(".amount").text()); // converts the total from string to number
-    var newTotal = total + price; // now we can add the numbers together
+    var total = $(".amount").text();
+    var newTotal = Number(total) + price; // now we can add the numbers together
     console.log(newTotal);
 }
 
@@ -220,6 +223,8 @@ $(".buy").click(onBuyButtonClick);
 
 ```
 
+Voila! That's it. Now when you click a buy button it adds the price from that product to the total in the basket. Congratulations you've just built your first browser based JavaScript application!
+
 So let's just re-establish what we've done here. We've
 * set up an event listener with jQuery for clicks on the buy buttons
 * created an event handler function for when this happens
@@ -231,4 +236,4 @@ All in four easy functions and an event listener! Hopefully this will begin to d
 
 ### Task
 
-Create an array in your script and every time a buy button is clicked, push the title of the product into the array. You might want to consider adding the product title as a data attribute like we did with the price.
+Create an array in your script and every time a buy button is clicked, push the title of the product into the array. You might want to consider adding the product title as a data attribute like we did with the price. Then create an element in the HTML that displays the amount of products in the basket and updates every time an add to basket button is clicked. 
