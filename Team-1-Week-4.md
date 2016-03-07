@@ -104,7 +104,7 @@ $(".buy");
 
 ```
 
-Now that we've retrieved all the elements with a class of buy i.e. all our add to basket buttons, we need to tell jQuery to listen for any clicks on the buttons and respond appropriately. Fortunately jQuery has a really simple way of doing this, one which is far less verbose than when using regular JavaScript. This is when we get to see a benefit of functions. We simply pass a function into jQuery for it to call whenever a click occurs, so we re-use the same bit of functionality on every click.
+Now that we've retrieved all the elements with a class of buy i.e. all our add to basket buttons, we need to tell jQuery to listen for any clicks on the buttons and respond appropriately. Fortunately jQuery has a really simple way of doing this, one which is far less verbose than when using regular JavaScript. This is when we get to see a benefit of functions. We simply pass a function into jQuery's click function which it will call whenever a click occurs, so we can re-use the same bit of functionality on every click.
 
 ```javascript
 // listen for clicks against each buy button
@@ -112,4 +112,123 @@ $(".buy").click(function() {
     // do something each time the button is clicked
 });
 
+// let's separate out the function and give it a name for readability
+function onBuyButtonClick() {
+    // do something each time the button is clicked
+}
+
+// pass in the function to call when ever a click occurs
+$(".buy").click(onBuyButtonClick);
+
 ```
+
+The function we're passing in is known as an event handler. So now we can react to clicks so what next? Well we need to get the price of the product whose button has been clicked. JavaScript gives us a key word <code>this</code> to use to access the element that an event has occurred on. Try this out and see what gets logged to the console when you click on a button.
+
+```javascript
+function onBuyButtonClick() {
+    console.log(this);
+}
+
+$(".buy").click(onBuyButtonClick);
+
+```
+
+You see that logging <code>this</code> logs the button that's been clicked. Perfect! So now we can again use jQuery to access the data attribute on the button to get the product's price. jQuery has, of course, a function that retrieves any data attribute for you.
+
+```javascript
+function onBuyButtonClick() {
+    console.log($(this).data("price")); // pass in the data name as a string
+}
+
+$(".buy").click(onBuyButtonClick);
+
+```
+
+Now we can get the price directly from the button. Now we want to keep our functions as tiny as possible. Ideally a function should only have one responsibility. As soon as you start to fill it with more stuff the likelihood of bugs rises quickly. So let's write another function that will update the total price of products we've added to basket. Currently this total is 0.
+
+```javascript
+function updatePrice(price) {
+    var total = $(".amount").text();
+    var newTotal = total + price;
+    console.log(newTotal); // uh-oh something's wrong!
+}
+
+function onBuyButtonClick() {
+    var price = $(this).data("price");
+    updatePrice(price);
+}
+
+$(".buy").click(onBuyButtonClick);
+
+```
+
+So now we retrieve the price, store it as a variable and then pass it into another function called updatePrice. This function checks the span element that displays the total to see what it's currently displaying. The total is the element's text content. So we use jQuery's text function to retrieve it. 
+
+The problem now is that the text is returned as a string. And when you try and add a number and a string together you don't get the result you were looking for!
+
+```javascript
+var a = "100"; // string
+var b = 75; // number
+a + b; // get a string of "10075"
+
+```
+
+So we need to convert the string into a number. Fortunately JavaScript has a Number function that will take a string and convert it into a number.
+
+```javascript
+var a = "100"; // string
+var b = 75; // number
+Number(a) + b; // 175
+
+```
+
+So when we retrieve the total we need to do the same thing to convert the text into a number;
+
+```javascript
+function updatePrice(price) {
+    var total = Number($(".amount").text()); // converts the total from string to number
+    var newTotal = total + price; // now we can add the numbers together
+    console.log(newTotal);
+}
+
+```
+
+So let's separate out the bit of functionality that gets the total from the element that displays it and write a function that sets the total.
+
+```javascript
+
+function getTotal() {
+    return Number($(".amount").text());
+}
+
+function setTotal(total) {
+    $(".amount").text(total);
+}
+
+function updatePrice(price) {
+    var total = getTotal();
+    var newTotal = total + price;
+    setTotal(newTotal);
+}
+
+function onBuyButtonClick() {
+    var price = $(this).data("price");
+    updatePrice(price);
+}
+
+$(".buy").click(onBuyButtonClick);
+
+```
+
+So let's just re-establish what we've done here. We've
+* set up an event listener with jQuery for clicks on the buy buttons
+* created an event handler function for when this happens
+* we get the price from the button's data attribute
+* pass that price into a function that calculates the new total
+* and pass the new total into a function that updates the total on the page
+
+All in four easy functions and an event listener! Hopefully this will begin to demonstrate how JavaScript is used to respond to user actions and how functions are used to contain little pieces of functionality that we can re-use.
+
+### Task
+
+Create an array in your script and every time a buy button is clicked, push the title of the product into the array. You might want to consider adding the product title as a data attribute like we did with the price.
