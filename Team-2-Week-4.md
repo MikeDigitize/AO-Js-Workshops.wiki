@@ -61,7 +61,7 @@ Reduce is possibly the most powerful of array methods. Whilst others like filter
 
 ```
 
-Notice how reduce has a slightly modified callback pattern to the previous methods. The first parameter is known as the accumulator and as it accumulates values each time the callback fires. Also, in place of context as a second argument after the callback, reduce takes a starting value. 
+Notice how reduce has a slightly modified callback pattern to the previous methods. The first parameter is known as the accumulator as it accumulates values each time the callback fires. Also, in place of context, as a second argument after the callback reduce takes a starting value. 
 
 ```javascript
 var startingValue = 0;
