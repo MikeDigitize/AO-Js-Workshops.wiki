@@ -96,5 +96,24 @@ foo.name; // mike
 
 ```
 
+Now for a potentially confusing scenario regarding constructors, prototypes and POJOs (Plain Old JavaScript Objects).
+
+```javascript
+var foo = {};
+foo.name = "Foo";
+foo.bar = function() {
+    console.log(this.name);
+}
+foo.bar(); // Foo
+
+foo.foobar = {};
+foo.foobar.bar = function() {
+    console.log(this.name);
+}
+
+foo.foobar.bar(); // undefined
+
+```
+
 
 
