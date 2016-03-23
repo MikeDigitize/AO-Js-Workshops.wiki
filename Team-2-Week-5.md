@@ -106,6 +106,11 @@ foo.bar = function() {
 }
 foo.bar(); // Foo
 
+```
+
+If we go one level deeper and create an object on an object we switch contexts to the child object in any methods attached.
+
+```javascript
 foo.foobar = {};
 foo.foobar.bar = function() {
     console.log(this.name);
