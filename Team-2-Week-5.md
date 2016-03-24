@@ -144,7 +144,7 @@ In the above `this` remains pointing to the instance despite being owned by the 
 
 #### Array methods
 
-Most array methods take a second argument after the callback which sets the context of this within the callback.
+Most array methods take a second argument after the callback which sets the context of `this` within the callback.
 
 ```javascript
 [1,2,3].map(function(item) {
@@ -156,7 +156,7 @@ Most array methods take a second argument after the callback which sets the cont
 
 ### Call and Apply
 
-On the function constructor's prototype, there are two methods which can explicitly set the context of <code>this</code> on any function - <code>call</code> and <code>apply</code>. They both take, as a first argument, the context to give the function.
+On the function constructor's prototype, there are two methods which can explicitly set the context of <code>this</code> on any function - <code>call</code> and <code>apply</code>. They both take, as a first argument, the function context.
 
 ```javascript
 function foo() {
@@ -180,7 +180,7 @@ var addTwo = {
     }
 };
 var num = 5;
-console.log(addTwo.calc(2));  // 2
+console.log(addTwo.calc(2));  // 4
 console.log(addTwo.calc.call(this, 5)); // 10
 
 ```
