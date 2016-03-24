@@ -234,7 +234,7 @@ greetMike();  // Howdy Mike
 
 ##### Caveat
 
-`bind` can't be used on function declarations.
+It's worth pointing out that neither `call`, `apply` or `bind` can be used on function declarations.
 
 ```javascript
 // syntax error
@@ -242,10 +242,16 @@ function foo() {
   return this.name;
 }.bind({ name : "foo" });
 
-// this is ok as the function literal is an argument
+// this is ok as the function literal is a value
 setTimeout(function() {
   console.log(this.name);
 }.bind({ name : "foo" }), 1000);
+
+```
+
+Correct usage and the distinction between calling a function and preloading a function with `call` and `bind` respectively.
+
+```javascript
 
 function foo() {
   return this.name;
@@ -293,6 +299,20 @@ var bar = {
   }
 }
 bar.timer();
+
+```
+
+You can think of `bind` and fat arrows as interchangeable, even though they aren't.
+
+```javascript
+var bar = "foo";
+
+setTimeout(function() {
+    console.log(this.bar);
+}.bind(this), 1000);
+
+// same as 
+setTimeout(() => console.log(this.bar), 1000);
 
 ```
 
