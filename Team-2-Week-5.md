@@ -266,3 +266,33 @@ foo.bind({ name : "foo" })();
 
 ```
 
+#### Fat arrows
+
+Fat arrow functions completely remove the `this` context from the function meaning that `this` takes on the context of its parent.
+
+```javascript
+
+var foo = "foo";
+var bar = {
+  foo : "bar",
+  timer : function() {
+    setTimeout(function() {
+      console.log(this.foo);  // foo
+    }, 500);
+  }
+}
+bar.timer();
+
+var foo = "foo";
+var bar = {
+  foo : "bar",
+  timer : function() {
+    setTimeout(() => {
+      console.log(this.foo);  // bar
+    }, 500);
+  }
+}
+bar.timer();
+
+```
+
