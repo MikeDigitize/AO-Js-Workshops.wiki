@@ -154,9 +154,9 @@ Most array methods take a second argument after the callback which sets the cont
 
 ``` 
 
-### Manually setting context - Call and Apply
+### Call and Apply
 
-On the function constructor's prototype, there are two methods which can explicitly set the context of <code>this</code> on any function - <code>call</code> and <code>apply</code>. They both take as a first argument the context of the function.
+On the function constructor's prototype, there are two methods which can explicitly set the context of <code>this</code> on any function - <code>call</code> and <code>apply</code>. They both take, as a first argument, the context to give the function.
 
 ```javascript
 function foo() {
