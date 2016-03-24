@@ -208,3 +208,61 @@ count.calc.call(this, 7, 1, 2);  // 20
 count.calc.apply(this, [7, 1, 2]); // 20
 
 ```
+
+#### Bind
+
+`bind` is another method on the Function prototype as of ES5. Whereas `call` and `apply` both run the function as they bind its context, `bind` preloads the function with a context and arguments but doesn't run it.
+
+```javascript
+function callback() {
+    console.log(this.name);
+}
+setTimeout(callback.bind({ name : "Mike" }), 1000); // Mike
+
+```
+
+`bind` takes an indefinite amount of comma separated values as additional arguments to supply the function with arguments.
+
+```javascript
+function greet(greeting) {
+    return `${greeting} ${this.name}`;
+}
+var greetMike = greet.bind({ name : "Mike" }, "Howdy");
+greetMike();  // Howdy Mike
+
+```
+
+##### Caveat
+
+`bind` can't be used on function declarations.
+
+```javascript
+// syntax error
+function foo() {
+  return this.name;
+}.bind({ name : "foo" });
+
+// this is ok as the function literal is an argument
+setTimeout(function() {
+  console.log(this.name);
+}.bind({ name : "foo" }), 1000);
+
+function foo() {
+  return this.name;
+}
+
+// calls foo
+foo.call({ name : "foo" }); // foo
+
+// does nothing as the bound function is not assigned to a new reference
+foo.bind({ name : "foo" });
+
+// correct: bar is a reference to the bound function
+var bar = foo.bind({ name : "bar" });
+bar();  // bar
+
+// immediately calling the bound function would work too
+foo.bind({ name : "foo" })();
+
+```
+
