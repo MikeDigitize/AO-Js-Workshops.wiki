@@ -170,3 +170,4 @@ foo.call(obj);  // foo
 
 ```
 
+test
