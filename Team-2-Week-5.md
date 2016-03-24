@@ -156,7 +156,7 @@ Most array methods take a second argument after the callback which sets the cont
 
 ### Manually setting context - Call and Apply
 
-On the function constructor's prototype, there are two methods which can explicitly set the context of <code>this</code> on any function - <code>call</code> and <code>apply</code>.
+On the function constructor's prototype, there are two methods which can explicitly set the context of <code>this</code> on any function - <code>call</code> and <code>apply</code>. They both take as a first argument the context of the function.
 
 ```javascript
 function foo() {
@@ -170,4 +170,41 @@ foo.call(obj);  // foo
 
 ```
 
-test
+They both take precedence over the default context rule.
+
+```javascript
+var addTwo = {
+    num : 2,
+    calc : function(val) {
+        return this.num + val;
+    }
+};
+var num = 5;
+console.log(addTwo.calc(2));  // 2
+console.log(addTwo.calc.call(this, 5)); // 10
+
+```
+
+The difference between the two is in the second argument they take. `call` takes an indefinite list of comma separated values to pass in as arguments into the function, whilst `apply` takes an array of values.
+
+```javascript
+function Total(startingValue) {
+    this.startingValue = startingValue;
+}
+
+Total.prototype.calc = function() {
+    var total = this.startingValue;
+    for (let i = 0; i < arguments.length; i++) {
+        total += arguments[i];
+    }
+    return total;  
+};
+
+var count = new Total(0);
+count.calc(1,2,3);  // 6
+
+var startingValue = 10;
+count.calc.call(this, 7, 1, 2);  // 20
+count.calc.apply(this, [7, 1, 2]); // 20
+
+```
