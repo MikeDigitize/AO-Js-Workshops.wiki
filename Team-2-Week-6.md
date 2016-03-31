@@ -48,9 +48,36 @@ var arr = [1,2,3,4,5];
 var index = arr.indexOf(5); // 4
 ```
 
-As both `splice` and `slice` take an index
+As both `splice` and `slice` take an index it can be used in conjunction with either of those.
 
-All of the above produce a new array or value, leaving the original data intact. What if we wanted to do a similar thing with objects? 
+```javascript
+var arr = [1,2,3,4,5];
+arr.splice(arr.indexOf(2), 1);
+// [1,3,4,5] 
+```
 
-### Object Assign
+### Task
 
+So now we have a good understanding of the toolkit JavaScript provides with arrays, let's try and put those things to use by creating a simple pub sub object. A pub sub is an object of some description that allows you to subscribe callback functions to custom events and then publish custom events, passing data in in the process. 
+
+```javascript
+PubSub.subscribe("myCustomEvent", data => console.log("event fired", data));
+PubSub.publish("myCustomEvent", "Some data");
+// "event fired", "Some data"
+```
+
+A pub sub also should have the ability to unsubscribe from an event. Redux has a nice way of handling this by returning an unsubscribe function from its subscribe method.
+
+```javascript
+var unsub = PubSub.subscribe("myCustomEvent", data => console.log("event fired", data));
+PubSub.publish("myCustomEvent", "Some data");
+// "event fired", "Some data"
+unsub(); // unsubscribe
+PubSub.publish("myCustomEvent", "Some data");
+// *tumbleweed*
+
+```
+
+#### Prerequisites 
+
+Here's a few useful things to be aware of.
